@@ -22,7 +22,7 @@
 .sheet-cell.selected{background:#27171a;border:2px solid #e32636;color:#fff}
 @media print{html:has(body.letter-print),body.letter-print{width:8.5in;height:11in;margin:0!important;padding:0!important;background:white!important;min-height:0!important}body.letter-print #print{width:8.5in;height:11in;margin:0!important;padding:0!important;overflow:hidden}body.letter-print #print img{position:absolute;top:var(--sheet-y);left:var(--sheet-x);width:3in;height:2in;max-width:none}body:not(.letter-print){min-height:0!important}}
 
-/* V2.1.1: compact service/photo tile */
+/* V2.2.0: compact service/photo tile */
 .service-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,34%);align-items:center;gap:12px;padding:12px 14px}
 .service-info{min-width:0;overflow-wrap:anywhere}
 .service-info strong{font-size:24px;line-height:1.18;margin:4px 0}
@@ -41,7 +41,7 @@
 .signin>img{border-radius:10px}
 @media(max-width:480px){.top img{width:136px}}
 
-/* V2.1.1: reverse the original grayscale logo against the existing dark UI.
+/* V2.2.0: reverse the original grayscale logo against the existing dark UI.
    Screen blending removes the inverted white background visually; print/icon images are unchanged. */
 .top img,.signin>img{filter:grayscale(1) invert(1) contrast(1.08);mix-blend-mode:screen;border-radius:0}
 .garage-tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,34%);align-items:center;gap:12px;padding:14px}
@@ -75,7 +75,7 @@
 .history-products{margin-bottom:9px;overflow-wrap:anywhere}
 @media(max-width:360px){.product-scan{padding:9px}.product-actions .action{font-size:12px;padding:8px}}
 
-/* V2.1.1: native iPhone date input can exceed its grid column.
+/* V2.2.0: native iPhone date input can exceed its grid column.
    Group labels and controls; use full-width stacked fields on phones. */
 .service-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;min-width:0}
 .service-entry-field{min-width:0}
@@ -103,7 +103,7 @@
 .vin-scanner .action:disabled{cursor:not-allowed}
 .vin-tool-actions>*{flex:1;min-width:85px}
 
-/* V2.1.1: camera fills the guide; text crop uses the exact same centered cover mapping. */
+/* V2.2.0: camera fills the guide; text crop uses the exact same centered cover mapping. */
 #vinVideoSlot{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
 #vinVideoSlot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .vin-camera.vin-text-mode .vin-target:after{display:none}
@@ -113,7 +113,7 @@
 #vinRawBox{margin:10px 0}
 .vin-tool-actions>*{flex:1;min-width:65px}
 
-/* V2.1.1: one guide for barcodes and printed VINs; no scan line over text. */
+/* V2.2.0: one guide for barcodes and printed VINs; no scan line over text. */
 .vin-camera.vin-unified-mode .vin-target:after{display:none}
 
 /* Apple shortcut handoff and review */
@@ -135,3 +135,15 @@
 .vin-setup{margin-top:7px}
 .vin-setup p{margin:6px 0}
 #vinInlineChoices:not([hidden]){display:grid;gap:6px;margin-top:8px}
+
+/* Compact service lookup: review is shown only after a response. */
+#researchStatus{margin:8px 0 0}
+#researchStatus:empty{display:none}
+#specReview[hidden]{display:none!important}
+#specReview{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.spec-review-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;margin:0;border-bottom:1px solid var(--line);font-weight:normal;font-size:14px}
+.spec-review-row input{width:20px;height:20px;min-height:20px;flex:none;accent-color:var(--red);margin:3px 0}
+.spec-review-row span{display:block;min-width:0;overflow-wrap:anywhere}
+.spec-review-row strong,.spec-review-row small{display:block}
+.spec-review-row small{color:var(--soft);margin-top:4px}
+.spec-references{overflow-wrap:anywhere;margin:12px 0}
