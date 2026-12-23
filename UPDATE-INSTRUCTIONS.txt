@@ -1,42 +1,24 @@
-LUBE DUDES V2.2.1 — AI LOOKUP RETURN RECOVERY
+LUBE DUDES V2.2.2 — AI RESULT REVIEW FIX
 
-Replace app.js, index.html, style.css and sw.js in your existing
-Double-Torque-Garage GitHub repository. Commit, wait for GitHub Pages,
-and close/reopen Lube Dudes. Settings should show v2.2.1.
+Replace app.js, index.html, style.css and sw.js in GitHub. Wait for Pages
+deployment and close/reopen the app. Settings should show v2.2.2.
 
-RECOMMENDED SHORTCUT SETUP
-Open Lube Dudes Spec Lookup (not your working VIN shortcut).
-1. Use ChatGPT with the blue Shortcut Input variable as its prompt.
-   Do NOT leave the original fixed Escape test prompt in that action.
-2. Copy to Clipboard: explicitly select the model's Response.
-3. For the simplest and most reliable handoff, stop here: remove the
-   URL Encode, Text and Open URLs actions from this spec shortcut.
-   If those actions are retained, the automatic return still works
-   when iOS returns to the original app session. It may open Safari.
-   You do not need to modify your separate VIN shortcut.
+No changes needed to your working Lube Dudes Spec Lookup shortcut:
+Use ChatGPT (Shortcut Input), Copy Response to Clipboard.
+Find Service Specifications, wait, return to the app, Import AI Results.
 
-IN LUBE DUDES
-1. Open the vehicle, tap Find Service Specifications.
-2. When the shortcut completes, switch back to the home-screen app,
-   using the iPhone app switcher or the back-to-app indicator.
-3. The same button now says Import AI Results. Tap it. Allow clipboard
-   access if requested. You do not need to manually copy/paste.
-4. Review suggestions and their references. Select verified values,
-   tap Apply selected and save your vehicle normally.
+The previous build blocked otherwise readable JSON if ChatGPT omitted
+the request ID. The new prompt embeds the ID and vehicle in the JSON
+template. If a response omits its ID, it can be reviewed only in the
+currently active vehicle lookup, with explicit vehicle verification
+required before applying selected values. A wrong ID is still rejected.
+If the response lacks a vehicle description, independently verify exact
+year/model/engine and every value before applying; discard if unsure.
+A manual import without a matching request also needs confirmation.
+Review and select values; existing fields require overwrite approval.
+Nothing is saved automatically. AI source links are not independently
+verified. No Firebase changes, no changes to VIN or barcode scanning.
 
-If automatic clipboard access is denied, the manual response field
-opens. Touch and hold it, choose Paste, then Review response.
-If the request ID is missing, check the Use ChatGPT action receives
-Shortcut Input and that Copy to Clipboard receives Response.
-If the request ID doesn't match the active vehicle draft, rerun lookup.
-A pending draft is restored when possible in the same app session;
-if iOS discarded that session, reopen the vehicle and rerun.
-All AI suggestions are unverified until reviewed. Existing specifications
-aren't overwritten without approval. No Firebase schema/rules changes.
-Barcode scanning, VIN scanner, and existing service history unchanged.
-
-The automatic URL return remains supported; use it if it works on
-your device. V2.2.1 adds the in-place import button and session recovery
-instead of depending on the URL return. Simulated tests verified both
-paths, clipboard denial, stale response rejection, draft recovery, and
-no automatic service-data writes. Physical iPhone testing is needed.
+Simulation tests passed missing-ID review, vehicle confirmation,
+matching-ID import, wrong-ID rejection, URL return, field protection.
+Actual iPhone test is still needed.
