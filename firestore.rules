@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthorized() {
+      return request.auth != null &&
+        request.auth.uid == "g0r0VZLNxeWu2ohpq2CZPHfJIrj1";
+    }
+    match /vehicles/{vehicleId} {
+      allow read, write: if isAuthorized();
+    }
+    match /oilChanges/{serviceId} {
+      allow read, write: if isAuthorized();
+    }
+  }
+}
