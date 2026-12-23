@@ -1,63 +1,42 @@
-LUBE DUDES V2.2.0 — CHATGPT SPECIFICATION LOOKUP
+LUBE DUDES V2.2.1 — AI LOOKUP RETURN RECOVERY
 
-Upload app.js, index.html, style.css and sw.js to your existing
-Double-Torque-Garage GitHub repository. Commit and wait for GitHub Pages.
-Refresh/close and reopen Lube Dudes. Settings should show v2.2.0.
-Firebase, existing saved vehicle data and service records are unchanged.
+Replace app.js, index.html, style.css and sw.js in your existing
+Double-Torque-Garage GitHub repository. Commit, wait for GitHub Pages,
+and close/reopen Lube Dudes. Settings should show v2.2.1.
 
-ONE-TIME SPEC SHORTCUT SETUP (iPhone)
-Use the existing Lube Dudes Spec Lookup shortcut, not the VIN shortcut.
-1. In Use ChatGPT, replace the fixed Escape test prompt with the blue
-   Shortcut Input variable (the app supplies a full research prompt).
-   If offered, set output to Text and disable Follow Up.
-2. Remove the Quick Look action.
-3. Add Copy to Clipboard, selecting the model's Response as its input.
-4. Add URL Encode, explicitly selecting the model's Response as its input.
-5. Add Text. Enter this address with no spaces or newlines, then insert
-   the blue URL Encoded Text variable directly after the equals sign:
-   https://weilerdarrend-droid.github.io/Double-Torque-Garage/#specs=
-6. Add Open URLs and select the Text action's output.
-7. Keep the name exactly Lube Dudes Spec Lookup.
+RECOMMENDED SHORTCUT SETUP
+Open Lube Dudes Spec Lookup (not your working VIN shortcut).
+1. Use ChatGPT with the blue Shortcut Input variable as its prompt.
+   Do NOT leave the original fixed Escape test prompt in that action.
+2. Copy to Clipboard: explicitly select the model's Response.
+3. For the simplest and most reliable handoff, stop here: remove the
+   URL Encode, Text and Open URLs actions from this spec shortcut.
+   If those actions are retained, the automatic return still works
+   when iOS returns to the original app session. It may open Safari.
+   You do not need to modify your separate VIN shortcut.
 
 IN LUBE DUDES
-Add/edit a vehicle, enter or decode its year, make, model and engine.
-Tap Find Service Specifications in the Oil & filter specifications section.
-Accept any normal Apple Intelligence prompt. The shortcut returns
-a JSON object to the app. Select only values you've verified against
-manufacturer references, then Apply selected. Existing values require
-a separate confirmation before replacement. Save normally when ready.
-Unverified/missing values should stay blank. ChatGPT may provide wrong
-information and may lack live web research; links are not independently
-validated by this app. No automatic save or preferred interval change.
+1. Open the vehicle, tap Find Service Specifications.
+2. When the shortcut completes, switch back to the home-screen app,
+   using the iPhone app switcher or the back-to-app indicator.
+3. The same button now says Import AI Results. Tap it. Allow clipboard
+   access if requested. You do not need to manually copy/paste.
+4. Review suggestions and their references. Select verified values,
+   tap Apply selected and save your vehicle normally.
 
-The app sends model year, make, model and engine (not the full VIN) and
-a random request ID. The response is accepted only for the matching
-request and vehicle draft. The return fragment is removed after reading
-and is not sent in the normal HTTP request; it may briefly remain in
-shortcut/browser history. If iOS opens a separate Safari session rather
-than the existing app, return to your original vehicle form. The response
-has been copied to clipboard: expand Manual AI lookup / setup, paste the
-response, and tap Review response. Manual lookup works on PC as before.
-If the original app reloads in the same session, it attempts to restore
-the draft from temporary session storage; a separate session may not
-share that storage. Do not use a mismatched response.
+If automatic clipboard access is denied, the manual response field
+opens. Touch and hold it, choose Paste, then Review response.
+If the request ID is missing, check the Use ChatGPT action receives
+Shortcut Input and that Copy to Clipboard receives Response.
+If the request ID doesn't match the active vehicle draft, rerun lookup.
+A pending draft is restored when possible in the same app session;
+if iOS discarded that session, reopen the vehicle and rerun.
+All AI suggestions are unverified until reviewed. Existing specifications
+aren't overwritten without approval. No Firebase schema/rules changes.
+Barcode scanning, VIN scanner, and existing service history unchanged.
 
-OPTIONAL: ONE VIN SHORTCUT FOR BOTH BARCODE AND TEXT
-Existing VIN scanning still works unchanged. Keep a backup by duplicating
-your working Lube Dudes VIN Scanner before editing.
-In the original Lube Dudes VIN Scanner:
-- Add Choose from Menu at the top. Name options Printed VIN and Barcode.
-- Under Printed VIN, move Take Photo and Extract Text from Photo.
-- Under Barcode, add Scan QR/Bar Code.
-- After End Menu, set Copy to Clipboard and URL Encode inputs to Menu
-  Result (not Extracted Text). Keep the existing Text return URL with
-  #vin= and URL Encoded Text, followed by Open URLs.
-- Test both modes; some vehicle barcode formats may not be supported.
-This preserves one Scan VIN control in the app; the native shortcut
-prompts for the scan mode. Web/barcode scanner also remains under More options.
-
-TESTING
-Local simulated tests verify launch, matching response import, rejecting
-stale response, URL cleanup, review-only field application, overwrite
-confirmation and same-session draft restore. Actual ChatGPT response
-format, physical iPhone return, and barcode shortcut need device testing.
+The automatic URL return remains supported; use it if it works on
+your device. V2.2.1 adds the in-place import button and session recovery
+instead of depending on the URL return. Simulated tests verified both
+paths, clipboard denial, stale response rejection, draft recovery, and
+no automatic service-data writes. Physical iPhone testing is needed.
