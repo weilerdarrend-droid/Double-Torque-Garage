@@ -39,3 +39,28 @@ NOTES
 - Export creates a JSON backup of all current records. Import/restore UI not included yet.
 - To add Ty later, create him in Authentication and update Firestore access rules before he signs in.
 - Keep a backup before making live changes or testing delete operations.
+
+V1.1 UPDATE — EXISTING GITHUB REPOSITORY
+Back up records in Settings first. Only app.js, style.css and sw.js have changed.
+Upload those three files from the V1.1 update ZIP to the repository ROOT, replacing the files
+with matching names. Commit, allow Pages to deploy, and reload. On iPhone, close/reopen installed
+app or refresh Safari after deployment. You do NOT need to upload assets again or change Firestore
+rules. Existing vehicle documents and service history remain in place.
+
+NEW FEATURES
+- After VIN decode, candidate vehicle images are searched via Wikimedia Commons. Choose a matching
+  photo, review the attribution and save. They are representative images, not VIN-specific.
+  Existing vehicles: Edit vehicle > Find photos. A personal photo can be compressed to under about
+  160 KB as a JPEG inside the vehicle document. No Firebase Storage bucket is used; document
+  storage is still used. You can remove or replace a photo. Model details (not VIN) go to Commons.
+- AI-assisted specs: Edit vehicle > Find service specifications > Copy research prompt. Paste it
+  in ChatGPT, ask it to research direct manufacturer sources, copy the resulting JSON and paste
+  into the app. Import for review, confirm individual fields against sources and save. This is
+  not an automatic embedded AI search; no API key, additional backend or paid service is required.
+  Existing manually entered fields are not automatically erased. Factory interval is distinct
+  from preferred interval, which still drives new service calculations.
+- Sticker > Print letter sheet: choose one of ten positions on an intact letter-size sheet.
+  Layout is two columns of 3 x 2-inch stickers with small gaps. This is for uncut printable film;
+  it is not guaranteed to match pre-cut Avery or other templates. Print a plain-paper test,
+  set scale to actual size, and disable print headers/footers. Do not re-feed cut/peeling media.
+- No changes to Firebase permissions or collection names. Test one vehicle and one print first.
