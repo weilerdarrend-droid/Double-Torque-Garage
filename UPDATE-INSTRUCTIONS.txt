@@ -1,14 +1,41 @@
-LUBE DUDES V2.0.1 — IPHONE DATE FIELD FIX
+LUBE DUDES V2.0.2 — LIVE VIN SCANNER AND CONFIRMATION
 
-Upload app.js, index.html, style.css and sw.js to the root of the existing
-Double-Torque-Garage GitHub repository, replacing the current V2.0 files.
-Commit and wait for GitHub Pages deployment. Refresh Safari or close/reopen
-the installed iPhone app. Settings should show Lube Dudes v2.0.1.
+Upload app.js, index.html, style.css and sw.js to the root of your existing
+Double-Torque-Garage GitHub repository, replacing the V2.0.1 files.
+Commit, wait for GitHub Pages, then reload Safari or reopen the installed app.
+Settings should show Lube Dudes v2.0.2.
 
-The service date and mileage fields now stack full width on phones and
-appear side-by-side with labels above on larger screens. Both have matching
-control dimensions and the service date still uses the native date picker.
-No changes to Firebase, product scanning, data, or stickers.
+TEST ON IPHONE
+1. Add or edit a vehicle and tap Scan VIN live.
+2. Allow camera access. Aim at the complete VIN barcode (door-jamb label is
+   usually easiest) in good light, with the barcode horizontal and in focus.
+3. When a VIN is found, the camera stops and the detected characters appear
+   in the editable review field. Correct any errors or scan again.
+4. Compare all 17 characters and check the confirmation box. The US VIN
+   check digit must pass before either Use VIN button becomes available.
+5. Tap Use VIN & decode to transfer the confirmed VIN and look it up with
+   NHTSA; or Use VIN only to copy it without the vehicle lookup.
+6. The vehicle is still only saved when you tap Save vehicle.
 
-Code and form rendering verified; final visual verification on your iPhone
-is still needed.
+Take photo and Choose existing photo are still available. The original photo
+is shown alongside the review field. Barcode recognition is attempted first.
+OCR no longer joins arbitrary text or guesses missing characters.
+If recognition fails, type the VIN in the review or original VIN field.
+Older or non-US vehicles with other VIN formats can use the original manual
+entry workflow.
+
+Camera access requires HTTPS and permission. Live scanning uses native
+BarcodeDetector when suitable, otherwise ZXing via its existing CDN. Photo
+text recognition uses the existing Tesseract CDN. Initial library loading
+requires internet. Images are processed on-device and are not stored.
+The camera stops when the scanner closes, a VIN is captured, the app is
+backgrounded, or after a 60-second scan timeout.
+
+No Firebase changes. The product barcode scanner, date layout, saved service
+data, logo and sticker remain unchanged.
+
+Tested: VIN check digit, strict candidate parsing, review and correction,
+confirmation gating, mocked live barcode capture and stream cleanup.
+Real rear-camera recognition and iPhone Safari/PWA interaction require
+testing on the physical device; check digit validation does not guarantee
+the VIN is correct.
