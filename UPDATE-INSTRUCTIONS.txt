@@ -1,33 +1,35 @@
-LUBE DUDES V2.0.4 — ONE VIN SCANNER
+LUBE DUDES V2.1.0 — APPLE VIN SCANNER
 
-Upload app.js, index.html, style.css and sw.js to the root of the existing
-Double-Torque-Garage GitHub repository, replacing the V2.0.3 files.
-Commit and wait for GitHub Pages. Refresh Safari or close/reopen the
-installed iPhone app. Settings should show Lube Dudes v2.0.4.
+Upload app.js, index.html, style.css and sw.js to the root of your existing
+Double-Torque-Garage GitHub repository, replacing the V2.0.4 files.
+Commit and wait for GitHub Pages. Refresh Safari or close and reopen the
+installed iPhone app. Settings should display Lube Dudes v2.1.0.
 
-1. Add or edit a vehicle. Tap Scan VIN.
-2. Aim at either a barcode OR the 17 printed VIN characters. No mode selection.
-3. Barcode decoding starts immediately. If no validated barcode is captured
-   after 2.5 seconds, the printed-text reader starts loading. Once available,
-   it periodically reads the guide area, with at least 3 seconds between passes.
-4. A checksum-valid candidate pauses the camera and appears for review.
-   Tap Read now to capture the guide area and use the two-pass OCR workflow
-   at any time. If no valid match is found within 60 seconds, the best partial
-   or unverified attempted text is displayed when available.
-5. Compare all characters, correct errors and check the confirmation box.
-   Tap Use VIN & decode (or Use VIN only). Save the vehicle normally.
+ONE-TIME IPHONE SHORTCUT SETUP
+1. Open your working text recognition shortcut in Apple Shortcuts.
+2. Name it exactly: Lube Dudes VIN Scanner
+3. Keep Take Photo and Extract Text from Image.
+4. Replace Quick Look with Copy to Clipboard. The input to Copy to
+   Clipboard must be the extracted text, not the photo.
+5. Test the shortcut once. If prompted, allow the camera and clipboard.
 
-Choose existing photo and manual VIN entry remain available; Take photo is
-available inside the scanner. The scan preview still fills the frame.
-The browser-based OCR reader may take longer on its first load and needs
-internet for its initial library downloads. Images are processed locally.
-The VIN check digit catches many, but not all, recognition errors.
+IN THE APP
+1. Add or edit a vehicle. Tap Scan VIN with Apple.
+2. Take the photo in Shortcuts and complete the shortcut.
+3. Return to Lube Dudes using the iPhone app switcher.
+4. Tap Paste scanned VIN and allow pasting if prompted.
+   If automatic clipboard reading is blocked, touch and hold the VIN
+   review field and choose Paste. If the app reloaded, reopen Add/Edit
+   Vehicle and tap Paste scanned VIN.
+5. Compare all 17 characters against the vehicle label, correct any
+   mistakes, check the confirmation box, then tap Use VIN & decode.
 
-No Firebase changes. No changes to saved data, oil/filter scanning,
-vehicle tiles, logo or windshield sticker.
-
-Verified using simulated camera/barcode/OCR inputs: barcode priority,
-automatic fallback, timed OCR retry, worker reuse and cleanup,
-unverified partial review, explicit confirmation, no overwrite of the
-VIN before confirmation. Actual iPhone camera speed and accuracy remain
-to be tested.
+The shortcut is launched by name. The photo and OCR are handled by Apple;
+the VIN is passed through the clipboard, not placed in a web address.
+The normal VIN decode sends the confirmed VIN to the existing VIN service.
+The web/barcode scanner and manual VIN entry remain available.
+The Apple shortcut must be set up separately on each iPhone.
+No changes to Firebase, existing records, oil/filter scanners or branding.
+Automated simulated tests verified the launch URL, clipboard parsing,
+manual paste, check-digit review, confirmation, and browser-scanner fallback.
+Actual iPhone shortcut launch and return still require a device test.
