@@ -1,35 +1,41 @@
-LUBE DUDES V2.1.0 — APPLE VIN SCANNER
+LUBE DUDES V2.1.1 — CLEAN VIN SCANNING + OPTIONAL AUTO-FILL
 
 Upload app.js, index.html, style.css and sw.js to the root of your existing
-Double-Torque-Garage GitHub repository, replacing the V2.0.4 files.
-Commit and wait for GitHub Pages. Refresh Safari or close and reopen the
-installed iPhone app. Settings should display Lube Dudes v2.1.0.
+Double-Torque-Garage GitHub repository, replacing the previous versions.
+Commit, wait for GitHub Pages, then refresh or close/reopen the app.
+Settings should show Lube Dudes v2.1.1.
 
-ONE-TIME IPHONE SHORTCUT SETUP
-1. Open your working text recognition shortcut in Apple Shortcuts.
-2. Name it exactly: Lube Dudes VIN Scanner
-3. Keep Take Photo and Extract Text from Image.
-4. Replace Quick Look with Copy to Clipboard. The input to Copy to
-   Clipboard must be the extracted text, not the photo.
-5. Test the shortcut once. If prompted, allow the camera and clipboard.
+ONE-TIME SHORTCUT CHANGE FOR AUTO-FILL
+Open your existing Lube Dudes VIN Scanner in Apple Shortcuts.
+Keep its existing Take Photo, Extract Text from Image and Copy to Clipboard.
+Add these steps:
+4. URL Encode: select Extracted Text as the input (not the photo).
+5. Text: type the following address, then insert the URL Encoded Text magic
+   variable immediately after the equals sign, with no space:
+   https://weilerdarrend-droid.github.io/Double-Torque-Garage/#vin=
+6. Open URLs: use the Text output from step 5.
 
-IN THE APP
-1. Add or edit a vehicle. Tap Scan VIN with Apple.
-2. Take the photo in Shortcuts and complete the shortcut.
-3. Return to Lube Dudes using the iPhone app switcher.
-4. Tap Paste scanned VIN and allow pasting if prompted.
-   If automatic clipboard reading is blocked, touch and hold the VIN
-   review field and choose Paste. If the app reloaded, reopen Add/Edit
-   Vehicle and tap Paste scanned VIN.
-5. Compare all 17 characters against the vehicle label, correct any
-   mistakes, check the confirmation box, then tap Use VIN & decode.
+On iPhone, tap Scan VIN. Take the photo and complete the shortcut.
+When the return URL opens Lube Dudes, the recognized VIN is placed directly
+into the normal VIN field. Compare it to the label, then tap Verify & decode.
+No lookup or database write happens automatically.
 
-The shortcut is launched by name. The photo and OCR are handled by Apple;
-the VIN is passed through the clipboard, not placed in a web address.
-The normal VIN decode sends the confirmed VIN to the existing VIN service.
-The web/barcode scanner and manual VIN entry remain available.
-The Apple shortcut must be set up separately on each iPhone.
-No changes to Firebase, existing records, oil/filter scanners or branding.
-Automated simulated tests verified the launch URL, clipboard parsing,
-manual paste, check-digit review, confirmation, and browser-scanner fallback.
-Actual iPhone shortcut launch and return still require a device test.
+The URL fragment is processed in the browser and removed by the app; it is
+not sent in the HTTP request. The shortcut/browser may briefly retain it
+in their own history. Use clipboard-only mode if you prefer not to include
+the VIN in a return link. If iOS opens a separate Safari window instead of
+the installed home-screen app, return to the original app and tap Paste VIN
+(the same Scan VIN button changes its label while waiting). A fresh browser
+session can import the result into a new Add Vehicle form after sign-in;
+it will not overwrite an existing saved vehicle automatically. If editing
+an existing vehicle, use the original app to keep unsaved edits.
+
+Web/barcode scanner, photo upload and manual entry are still available
+under More options. On desktop Scan VIN uses the web scanner by default.
+The existing barcode scanner for oil/filter products is unchanged.
+No Firebase changes or changes to existing vehicle/service records.
+
+Simulated tests: scan launch, one-tap paste, manual paste, auto-fill return,
+URL cleanup, check-digit verification, multi-candidate selection, browser
+scanner fallback, and fresh-session import. Real iPhone shortcut return and
+actual mobile rendering still need testing.
