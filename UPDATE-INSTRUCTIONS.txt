@@ -1,22 +1,9 @@
-LUBE DUDES — V1.1.2 BRANDING UPDATE
-Use the existing Double-Torque-Garage GitHub repo and existing Firebase project.
-No database, login, Firestore rules or hosting changes are needed.
-
-1. Export a backup from the app's Settings before updating.
-2. Extract this ZIP. In GitHub, open the Double-Torque-Garage repository.
-3. Click Add file > Upload files and upload ALL NINE app files in this folder to the ROOT
-   of the repository (not into assets). You may also upload this instructions file.
-4. Commit changes. Wait for GitHub Pages to finish deploying.
-5. Open https://weilerdarrend-droid.github.io/Double-Torque-Garage/ in Safari.
-   Settings should show Lube Dudes v1.1.2.
-6. If the installed iPhone icon/name is still the old one, remove the home-screen
-   shortcut and add the updated web app again from Safari (Share > Add to Home Screen).
-   Sign back in using your existing account if needed.
-
-New: original Lube Dudes logo in header / sign-in, start screen icon, updated 3 x 2-inch
-oil change sticker, new display name and export names. Existing red accent theme retained.
-The sticker remains 900 x 600 pixels (300 DPI template); print at actual size and test first.
-Vehicle records, VIN lookup, photo tiles, service intervals, cloud and login are unchanged.
-Barcode oil/filter product lookup is not part of this branding update.
-JavaScript syntax and package asset links checked; live Firebase, iPhone and printer
-testing still need to be performed by the user.
+LUBE DUDES v1.1.3 — VISUAL UPDATE
+Upload app.js, index.html, style.css and sw.js to the root of your existing
+Double-Torque-Garage GitHub repository. Commit and wait for GitHub Pages.
+No Firebase changes or image uploads are required for existing v1.1.2 installations.
+The existing logo is inverted and its background visually removed using CSS.
+My Garage cards now show their original photos on the right, without cropping.
+Print sticker, iPhone icon, vehicle detail screen and saved data remain unchanged.
+Open your existing site, refresh and confirm Settings shows Lube Dudes v1.1.3.
+If necessary, close/reopen your installed iPhone web app after Pages deploys.
