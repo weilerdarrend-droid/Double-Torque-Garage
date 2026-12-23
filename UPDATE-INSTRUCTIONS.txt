@@ -1,24 +1,40 @@
-LUBE DUDES V2.2.2 — AI RESULT REVIEW FIX
+LUBE DUDES V2.3.0 — QUICK-LUBE INSPECTION
 
-Replace app.js, index.html, style.css and sw.js in GitHub. Wait for Pages
-deployment and close/reopen the app. Settings should show v2.2.2.
+1. Extract this ZIP. Upload app.js, index.html, style.css and sw.js
+   to the root of the existing Double-Torque-Garage GitHub repository.
+   Leave the image assets, manifest, and other files in place.
+2. Wait for the GitHub Pages deployment. Close/reopen the iPhone app.
+   Confirm Settings displays v2.3.0.
+3. Open a vehicle > Edit vehicle > Air & cabin filter schedule.
+   Enter your chosen schedule in months and/or miles, and known prior
+   replacement date/mileage if available. Blank means unknown/unset.
+   Suggested placeholder values are examples, not factory guidance.
+   Use the vehicle manufacturer's actual schedule and conditions.
+4. Record an oil change. The Quick-lube inspection has 19 items grouped
+   into filters, fluids, tires and visual checks. Set actual results,
+   optionally enter measured PSI, and leave follow-up notes.
+   Not checked is the default, and an incomplete inspection may be saved.
+   Only Replaced on an engine or cabin filter starts a new replacement
+   interval. Older records without an inspection remain unchanged.
+5. Open the vehicle's Maintenance card for filter due dates and miles.
+   Mileage-based status uses the last recorded oil-change odometer;
+   current mileage in an open oil-change form updates its due status.
+   Service History includes inspection results; edit or delete the
+   original record to correct its results.
+6. Existing sticker, product barcode, VIN and AI-spec workflows remain.
+   Firebase: same vehicles and oilChanges collections, no new database,
+   no new storage or paid service. Existing data is preserved.
+   No changes to Firebase rules are needed for the checklist itself.
 
-No changes needed to your working Lube Dudes Spec Lookup shortcut:
-Use ChatGPT (Shortcut Input), Copy Response to Clipboard.
-Find Service Specifications, wait, return to the app, Import AI Results.
+ADDING TY (separate from installing the update)
+Firebase > Authentication > Users > Add user (email/password).
+Copy Ty's UID. Never share his password in chat.
+Firestore > Rules: authorize both specific UIDs, not all authenticated
+users. The existing app signs in with email/password and already records
+the non-owner account email as the person recording a new service.
+Ty would have the same read/write/delete access as Darren to the shared
+garage, not a separate copy. Do not make Firestore public.
+Test both accounts after publishing rules. No change to repository name.
 
-The previous build blocked otherwise readable JSON if ChatGPT omitted
-the request ID. The new prompt embeds the ID and vehicle in the JSON
-template. If a response omits its ID, it can be reviewed only in the
-currently active vehicle lookup, with explicit vehicle verification
-required before applying selected values. A wrong ID is still rejected.
-If the response lacks a vehicle description, independently verify exact
-year/model/engine and every value before applying; discard if unsure.
-A manual import without a matching request also needs confirmation.
-Review and select values; existing fields require overwrite approval.
-Nothing is saved automatically. AI source links are not independently
-verified. No Firebase changes, no changes to VIN or barcode scanning.
-
-Simulation tests passed missing-ID review, vehicle confirmation,
-matching-ID import, wrong-ID rejection, URL return, field protection.
-Actual iPhone test is still needed.
+Local syntax and simulated inspection, due-date and mileage logic tests
+passed. Real iPhone / Firebase deployment testing still needed.

@@ -154,3 +154,35 @@
 .spec-unmatched{border:1px solid #74464a;border-radius:9px;padding:10px;margin:10px 0;background:#231719}
 .spec-unmatched .error{margin:0;font-size:13px}
 .spec-unmatched .spec-review-row{border-bottom:0;padding-bottom:0}
+
+/* Quick-lube inspection — V2.3 */
+.inspection-counts{font-size:13px;color:var(--soft);background:#121315;border-radius:9px;padding:10px;margin:10px 0}
+.inspection-group{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:10px;background:#16171a}
+.inspection-group summary,.maintenance-settings summary,.inspection-history summary,.psi-panel summary{cursor:pointer;font-weight:650;color:#e2e3e6;padding:5px 0}
+.inspection-item{padding:7px 0;border-top:1px solid var(--line)}
+.inspection-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,46%);gap:8px;align-items:center}
+.inspection-row label{margin:0;font-size:14px;overflow-wrap:anywhere}
+.inspection-row select{min-width:0;width:100%;font-size:14px;padding:8px 6px;min-height:44px}
+.inspection-row select[data-status="ok"],.inspection-row select[data-status="replaced"],.inspection-row select[data-status="topped"],.inspection-row select[data-status="serviced"]{color:var(--green);border-color:#36584a}
+.inspection-row select[data-status="attention"]{color:#ffb4af;border-color:#98565a}
+.inspection-row select[data-status="na"]{color:var(--soft)}
+.inspection-group p.tiny{margin:8px 0 0}
+.filter-status{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:6px 0}
+.filter-status .tiny{flex-basis:100%}
+.maintenance-filter{border-top:1px solid var(--line);padding:12px 0}
+.maintenance-filter:last-child{padding-bottom:0}
+.maintenance-settings>p{margin:10px 0}
+.maintenance-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.maintenance-pair label{grid-row:auto;margin-bottom:1px}
+.maintenance-pair input{min-width:0;width:100%;max-width:100%}
+.maintenance-pair label:nth-of-type(1){grid-column:1;grid-row:1}
+.maintenance-pair label:nth-of-type(2){grid-column:2;grid-row:1}
+.maintenance-pair input:nth-of-type(1){grid-column:1;grid-row:2}
+.maintenance-pair input:nth-of-type(2){grid-column:2;grid-row:2}
+.psi-panel,.inspection-history{margin-top:10px}
+.psi-panel{padding:8px 0;border-top:1px solid var(--line)}
+.psi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.psi-grid input{min-width:0}
+.inspection-history summary{font-size:13px}
+.inspection-history dl{margin:8px 0}
+@media(max-width:360px){.inspection-row{grid-template-columns:minmax(0,1fr) minmax(110px,46%)}.inspection-row label,.inspection-row select{font-size:13px}.maintenance-pair{display:block}.maintenance-pair label{margin:9px 0 4px}}
