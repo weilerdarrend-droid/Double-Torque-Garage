@@ -1,9 +1,46 @@
-LUBE DUDES v1.1.3 — VISUAL UPDATE
-Upload app.js, index.html, style.css and sw.js to the root of your existing
-Double-Torque-Garage GitHub repository. Commit and wait for GitHub Pages.
-No Firebase changes or image uploads are required for existing v1.1.2 installations.
-The existing logo is inverted and its background visually removed using CSS.
-My Garage cards now show their original photos on the right, without cropping.
-Print sticker, iPhone icon, vehicle detail screen and saved data remain unchanged.
-Open your existing site, refresh and confirm Settings shows Lube Dudes v1.1.3.
-If necessary, close/reopen your installed iPhone web app after Pages deploys.
+LUBE DUDES V2.0 — PRODUCT BARCODE UPDATE
+
+Install from the confirmed V1.1.3 baseline:
+1. Export a backup in Settings before updating.
+2. Extract this ZIP. Upload app.js, index.html, style.css and sw.js to the
+   ROOT of your existing Double-Torque-Garage GitHub repository, replacing them.
+3. Commit, wait for GitHub Pages and refresh:
+   https://weilerdarrend-droid.github.io/Double-Torque-Garage/
+4. Verify Settings reads Lube Dudes v2.0.0. On an installed iPhone app,
+   close and reopen after deployment. No Firebase changes are required.
+
+TEST IN LOCAL DEMO MODE FIRST
+- Open Oil Change; choose a vehicle.
+- Tap Scan oil or Scan filter; take a sharp photo of the retail barcode.
+  The app uses BarcodeDetector where available, then ZXing in the browser.
+  The scanner reads a still photo, not a live camera stream.
+- Alternatively type the UPC/EAN/GTIN digits, or choose an existing photo.
+  UPC-E is expanded by the scanner; enter expanded UPC-A if typing it manually.
+- A matching saved service product is shown for review. Tap Use these details.
+- If no saved match is found, tap Find product (attempts a free UPCitemdb lookup).
+  This sends only the barcode and requires internet. The provider may not allow
+  browser requests, may rate-limit them, or may not carry the product.
+  Search web opens a search for the barcode. Manual entry always works.
+- Confirm the actual product name / viscosity / oil brand / oil type / filter
+  brand and part number on the package; check the verification checkbox.
+  UPC lookup identifies products, not whether they fit a vehicle or meet its
+  manufacturer approvals. Never trust a listing alone for fitment.
+- Fill service mileage and date, save, and check the sticker and history.
+  Next time, scan the same code or select the product from saved products.
+- A barcode is optional. Blank codes do not prevent normal manual logging.
+
+STORAGE
+Barcodes and optional exact product names/filter brand are saved on existing
+oilChanges documents ONLY. No separate collection, Firebase Storage, API key,
+subscription or paid services. Confirmed saved products are derived from
+service history; deleting all records with that barcode removes its saved
+match. Barcodes are stored as text to preserve leading zeroes. Existing
+records remain compatible. Your cloud account and Firestore rules are unchanged.
+
+TESTING
+JavaScript syntax, record rendering, GTIN / UPC-E checks, saved matches,
+mocked online exact-match / no-match / failure, manual confirmation, actual
+local demo submit, and service calculation were tested. Real iPhone camera
+recognition, live third-party lookup/CORS, Firebase and printing must still
+be tested after deployment. The existing logo, phone icon and sticker are
+unchanged.
